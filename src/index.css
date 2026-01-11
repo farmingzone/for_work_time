@@ -1,49 +1,82 @@
 :root {
-  --primary: #646cff;
-  --bg: #1a1a1a;
-  --surface: #242424;
-  --text: #ffffff;
-  --text-dim: #a0a0a0;
-  --border: #333333;
-  --success: #4caf50;
-  --warning: #ff9800;
-  --danger: #f44336;
+  --primary: hsl(230, 80%, 65%);
+  --primary-glow: hsla(230, 80%, 65%, 0.3);
+  --bg: #0a0a0c;
+  --surface: rgba(255, 255, 255, 0.03);
+  --surface-hover: rgba(255, 255, 255, 0.06);
+  --text: #f0f0f5;
+  --text-dim: #9494a5;
+  --border: rgba(255, 255, 255, 0.08);
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --radius: 12px;
+  --font-sans: 'Outfit', 'Inter', -apple-system, sans-serif;
 }
 
 body {
   margin: 0;
-  font-family: 'Inter', -apple-system, sans-serif;
+  font-family: var(--font-sans);
   background-color: var(--bg);
+  background-image:
+    radial-gradient(at 0% 0%, hsla(230, 80%, 65%, 0.15) 0, transparent 50%),
+    radial-gradient(at 100% 100%, hsla(280, 80%, 65%, 0.15) 0, transparent 50%);
   color: var(--text);
   -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
 }
 
 .layout {
   display: grid;
-  grid-template-columns: 240px 1fr;
+  grid-template-columns: 260px 1fr;
   height: 100vh;
 }
 
 .sidebar {
-  background: var(--surface);
+  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(20px);
   border-right: 1px solid var(--border);
-  padding: 2rem 1rem;
+  padding: 2.5rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.brand {
+  font-size: 1.5rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #fff 0%, #a5a5ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding: 0 1rem;
 }
 
 .nav-item {
-  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
   cursor: pointer;
-  border-radius: 8px;
-  margin-bottom: 0.5rem;
-  transition: background 0.2s;
+  border-radius: var(--radius);
+  color: var(--text-dim);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-weight: 500;
 }
 
-.nav-item:hover, .nav-item.active {
+.nav-item:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+  transform: translateX(4px);
+}
+
+.nav-item.active {
   background: var(--primary);
+  color: white;
+  box-shadow: 0 0 20px var(--primary-glow);
 }
 
 .content {
-  padding: 2rem;
+  padding: 3rem;
   overflow-y: auto;
 }
 
@@ -51,45 +84,87 @@ body {
 .dashboard-grid {
   display: grid;
   grid-template-columns: 2fr 1fr;
-  gap: 2rem;
+  gap: 2.5rem;
+}
+
+.section-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
 }
 
 .card {
   background: var(--surface);
+  backdrop-filter: blur(10px);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 1.5rem;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
 }
 
 .task-item {
   display: flex;
   align-items: center;
-  padding: 0.75rem 0;
+  justify-content: space-between;
+  padding: 1rem 0;
   border-bottom: 1px solid var(--border);
+  transition: all 0.2s;
 }
 
-.task-item:last-child { border-bottom: none; }
+.task-item:last-child {
+  border-bottom: none;
+}
+
+.task-content {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
 
 .status-badge {
-  padding: 2px 8px;
-  border-radius: 4px;
-  font-size: 0.75rem;
-  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
 }
 
-.status-todo { background: #555; }
-.status-doing { background: var(--primary); }
-.status-done { background: var(--success); }
+.status-todo {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-dim);
+}
+
+.status-doing {
+  background: var(--primary-glow);
+  color: var(--primary);
+}
+
+.status-done {
+  background: rgba(16, 185, 129, 0.2);
+  color: var(--success);
+}
 
 button {
   background: var(--primary);
   border: none;
   color: white;
-  padding: 0.5rem 1rem;
-  border-radius: 6px;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius);
   cursor: pointer;
-  font-weight: 600;
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: all 0.3s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
-button:hover { opacity: 0.9; }
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px var(--primary-glow);
+  filter: brightness(1.1);
+}
+
+button:active {
+  transform: translateY(0);
+}

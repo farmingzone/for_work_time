@@ -15,10 +15,13 @@
             "all": true
         },
         "bundle": {
-            "active": false,
+            "active": true,
             "category": "DeveloperTool",
             "copyright": "",
             "externalBin": [],
+            "icon": [
+                "icons/icon.png"
+            ],
             "identifier": "com.workmanager.app",
             "longDescription": "",
             "macOS": {
