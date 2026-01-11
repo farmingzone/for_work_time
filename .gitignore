@@ -1,0 +1,9 @@
+node_modules
+dist
+dist-isolation
+src-tauri/target
+src-tauri/gen
+src-tauri/check_out*.txt
+build_out*.txt
+.DS_Store
+*.lock
